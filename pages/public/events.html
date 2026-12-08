@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Events — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/events.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="brand">
+                GoodEvent<span>.</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Primary">
+                <a href="events.html" aria-current="page">Explore Events</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="#contact">Contact Us</a>
+
+                <div class="mobile-actions">
+                    <a href="login.html" class="login-link">Log in</a>
+                    <a href="register.html" class="btn btn-primary">Sign up</a>
+                </div>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-link">Log in</a>
+                <a href="register.html" class="btn btn-primary">Sign up</a>
+            </div>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navMenu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="events-page">
+        <section class="events-intro" aria-labelledby="events-heading">
+            <div class="container">
+                <p class="events-intro__eyebrow">EXPLORE EVENTS</p>
+                <h1 id="events-heading" class="events-intro__title">Upcoming Events</h1>
+                <p class="events-intro__subtitle">
+                    Browse published events, filter by category, or search by name and location.
+                </p>
+
+                <form id="events-search-form" class="events-search" role="search">
+                    <label for="events-search-input" class="events-search__label">Search events</label>
+                    <div class="events-search__controls">
+                        <input
+                            type="search"
+                            id="events-search-input"
+                            name="q"
+                            class="events-search__input"
+                            placeholder="Search events by name, category, or location..."
+                        >
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </form>
+
+                <!-- TODO(Q-19): Add additional filters or sorting options once finalized in spec.md. -->
+                <nav class="category-filter" aria-label="Filter by category">
+                    <ul id="category-filter-list" class="category-filter__list">
+                        <li>
+                            <button type="button" class="category-chip is-active" data-category="">
+                                All Events
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="category-chip" data-category="music">
+                                Music
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="category-chip" data-category="arts-and-culture">
+                                Arts and Culture
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="category-chip" data-category="business">
+                                Business
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="category-chip" data-category="food-and-drink">
+                                Food and Drink
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="category-chip" data-category="sports">
+                                Sports
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="category-chip" data-category="community">
+                                Community
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+
+        <section class="events-results" aria-labelledby="events-results-heading">
+            <div class="container">
+                <div class="events-results__header">
+                    <h2 id="events-results-heading" class="events-results__heading">Available Events</h2>
+                    <p id="events-count" class="events-results__count" aria-live="polite"></p>
+                </div>
+
+                <div id="events-grid" class="events-grid">
+                    <!-- Populated dynamically by js/pages/events.js -->
+                </div>
+
+                <div id="events-empty" class="events-empty-state" hidden>
+                    <h3 class="events-empty-state__title">No matching events found</h3>
+                    <p class="events-empty-state__text">
+                        Try adjusting your search or clearing the selected category filter.
+                    </p>
+                    <button type="button" id="reset-filters-btn" class="btn btn-secondary">
+                        Show All Events
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../../index.html" class="brand">
+                    GoodEvent<span>.</span>
+                </a>
+                <p class="footer-tagline">Discover events worth remembering.</p>
+                <p class="footer-description">Find experiences, connect with people, and make every moment count.</p>
+            </div>
+
+            <div class="footer-groups">
+                <nav class="footer-nav" aria-label="Explore">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="events.html">Explore Events</a></li>
+                        <li><a href="search.html">Search</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav" aria-label="Account">
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="login.html">Log in</a></li>
+                        <li><a href="register.html">Sign up</a></li>
+                    </ul>
+                </nav>
+
+                <section class="footer-contact" id="contact" aria-labelledby="footer-contact-heading">
+                    <h2 id="footer-contact-heading">Contact Us</h2>
+                    <p>Contact information coming soon.</p>
+                </section>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p><span class="footer-bottom-accent" aria-hidden="true"></span>&copy; 2026 GoodEvent. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/events.js"></script>
+</body>
+</html>

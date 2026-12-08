@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Ticket — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <div class="editor-shell">
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                    <a id="transfer-back-link" href="tickets.html" class="back-link">&larr; Back to Ticket Detail</a>
+                </nav>
+
+                <header class="holder-header">
+                    <h1 class="holder-header__title">Transfer Ticket</h1>
+                    <p class="holder-header__subtitle">
+                        Frontend prototype simulation: share the generated 6-digit verification code directly with the recipient.
+                    </p>
+                </header>
+
+                <section id="transfer-state" class="holder-state" aria-live="polite" hidden></section>
+
+                <div id="transfer-workspace" hidden>
+                    <section class="card editor-section" aria-labelledby="transfer-summary-heading">
+                        <h2 id="transfer-summary-heading" class="editor-section__title">Ticket Summary</h2>
+                        <dl class="ticket-meta-list">
+                            <div>
+                                <dt>Event</dt>
+                                <dd id="transfer-event-title"></dd>
+                            </div>
+                            <div>
+                                <dt>Date</dt>
+                                <dd id="transfer-event-date"></dd>
+                            </div>
+                            <div>
+                                <dt>Ticket ID</dt>
+                                <dd id="transfer-ticket-id"></dd>
+                            </div>
+                            <div>
+                                <dt>Ticket Status</dt>
+                                <dd id="transfer-ticket-status"></dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <!-- Initiate Transfer Form -->
+                    <section id="transfer-form-section" class="card editor-section" aria-labelledby="transfer-form-heading" hidden>
+                        <h2 id="transfer-form-heading" class="editor-section__title">Select Recipient</h2>
+                        <p class="editor-section__desc">
+                            Enter the email address or username of another demo Holder account (for example, <code>holder2@goodevent.demo</code>).
+                        </p>
+                        <form id="transfer-form" novalidate>
+                            <div class="form-field">
+                                <label for="recipient-input" class="form-label">Recipient email or username</label>
+                                <input
+                                    type="text"
+                                    id="recipient-input"
+                                    name="recipient"
+                                    class="form-input"
+                                    placeholder="e.g. holder2@goodevent.demo or holder2"
+                                    required
+                                >
+                            </div>
+                            <p id="transfer-form-error" class="form-error" role="alert" hidden></p>
+                            <div class="editor-actions">
+                                <button type="submit" id="start-transfer-btn" class="btn btn-primary">Start Transfer</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Pending Transfer Code Panel -->
+                    <section id="transfer-pending-section" class="card editor-section" aria-labelledby="transfer-pending-heading" hidden>
+                        <div class="holder-header holder-header--split">
+                            <div>
+                                <span class="validation-sim-badge">FRONTEND PROTOTYPE CODE</span>
+                                <h2 id="transfer-pending-heading" class="editor-section__title">Pending Transfer</h2>
+                            </div>
+                            <span id="transfer-expiry-countdown" class="status-badge status-badge--pending">Expires in 05:00</span>
+                        </div>
+                        <p class="editor-section__desc">
+                            Share this 6-digit verification code with <strong id="pending-recipient-name"></strong>. Active QR credentials for this ticket are revoked while the transfer is pending.
+                        </p>
+                        <div class="transfer-code-box">
+                            <span class="transfer-code-box__label">Verification Code (Sender Only)</span>
+                            <strong id="sender-verification-code" class="transfer-code-box__value">000000</strong>
+                        </div>
+                        <p id="pending-attempts-info" class="batch-note"></p>
+                        <p id="pending-action-error" class="form-error" role="alert" hidden></p>
+                        <div class="editor-actions">
+                            <button type="button" id="cancel-transfer-btn" class="btn btn-secondary">Cancel Transfer</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/ticket-transfer.js"></script>
+</body>
+</html>

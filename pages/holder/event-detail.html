@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Detail — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                <a href="dashboard.html" class="back-link">&larr; Back to Explore Events</a>
+            </nav>
+
+            <section id="holder-event-state" class="holder-state" aria-live="polite" hidden></section>
+
+            <article id="holder-event-content" class="detail-hero card" hidden>
+                <img id="holder-event-banner" src="" alt="" class="detail-hero__banner">
+                <div class="detail-hero__body">
+                    <h1 id="holder-event-title" class="holder-header__title"></h1>
+                    <p id="holder-event-date" class="detail-meta"></p>
+                    <p id="holder-event-venue" class="detail-meta"></p>
+                    <p id="holder-event-desc" class="detail-desc"></p>
+                    <p id="holder-event-availability" class="detail-availability"></p>
+
+                    <div id="claim-status" class="auth-status auth-status--info" role="status" aria-live="polite" hidden></div>
+
+                    <div class="detail-actions">
+                        <button type="button" id="claim-ticket-btn" class="btn btn-primary">Claim Ticket</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/holder-event-detail.js"></script>
+</body>
+</html>

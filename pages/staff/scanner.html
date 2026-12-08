@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Validation — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="scanner.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <!-- 1 & 2. Heading and instruction text -->
+            <header class="holder-header">
+                <h1 class="holder-header__title">Ticket Validation</h1>
+                <p id="staff-subtitle" class="holder-header__subtitle">
+                    Start the camera preview or select a validation test case below to inspect demo outcomes.
+                </p>
+            </header>
+
+            <section id="staff-error" class="holder-state" aria-live="polite" hidden></section>
+
+            <div id="staff-workspace" class="scanner-layout">
+                <div class="scanner-two-col">
+                    <!-- Left column: QR Scanner -->
+                    <section class="card editor-section" aria-labelledby="scanner-frame-heading">
+                        <h2 id="scanner-frame-heading" class="editor-section__title">QR Scanner</h2>
+                        <div class="scanner-frame" aria-label="Camera scanner preview area">
+                            <video id="scanner-video" class="scanner-video" playsinline muted hidden></video>
+                            <div class="scanner-frame__reticle" aria-hidden="true"></div>
+                            <div id="scanner-placeholder" class="scanner-frame__placeholder">
+                                <p class="scanner-frame__label">Camera preview is off</p>
+                                <p class="scanner-frame__hint">Click Start Camera to preview your device camera.</p>
+                            </div>
+                        </div>
+
+                        <div id="camera-status" class="auth-status auth-status--error" role="status" aria-live="polite" hidden></div>
+
+                        <div class="editor-actions">
+                            <button type="button" id="start-camera-btn" class="btn btn-primary">Start Camera</button>
+                            <button type="button" id="stop-camera-btn" class="btn btn-secondary" hidden>Stop Camera</button>
+                        </div>
+                        <p id="scanner-decoder-note" class="batch-note"></p>
+
+                        <form id="manual-validation-form" novalidate>
+                            <div class="form-field">
+                                <label for="manual-token-input" class="form-label">Manual credential token (DEMO VALIDATION)</label>
+                                <input
+                                    type="text"
+                                    id="manual-token-input"
+                                    class="form-input"
+                                    placeholder='Paste demo credential JSON from Holder Entry QR'
+                                    required
+                                >
+                            </div>
+
+                            <div class="editor-actions">
+                                <button type="submit" id="validate-ticket-btn" class="btn btn-primary">Validate Ticket</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Right column: Validation Result -->
+                    <section class="card editor-section" aria-labelledby="validation-result-heading">
+                        <h2 id="validation-result-heading" class="editor-section__title">Validation Result</h2>
+                        <div id="validation-result-panel" class="validation-result validation-result--waiting" aria-live="polite">
+                            <div class="validation-result__header">
+                                <span id="validation-result-icon" class="validation-result__icon" aria-hidden="true">&#8987;</span>
+                                <div class="validation-result__title-group">
+                                    <span id="validation-sim-badge" class="validation-sim-badge" hidden>DEMO VALIDATION</span>
+                                    <h3 id="validation-result-status" class="validation-result__status">Waiting for Scan</h3>
+                                    <p id="validation-result-decision" class="validation-result__decision" hidden></p>
+                                </div>
+                            </div>
+                            <p id="validation-result-desc" class="validation-result__desc">
+                                Start the camera, paste a demo credential token, or run a test fixture below.
+                            </p>
+                            <dl id="validation-ticket-info" class="validation-ticket-info" hidden>
+                                <div class="validation-ticket-info__row">
+                                    <dt>Event</dt>
+                                    <dd id="validation-ticket-event">-</dd>
+                                </div>
+                                <div class="validation-ticket-info__row">
+                                    <dt>Ticket ID</dt>
+                                    <dd id="validation-ticket-id">-</dd>
+                                </div>
+                                <div class="validation-ticket-info__row">
+                                    <dt>Holder</dt>
+                                    <dd id="validation-ticket-holder">-</dd>
+                                </div>
+                                <div class="validation-ticket-info__row">
+                                    <dt>Validated At</dt>
+                                    <dd id="validation-timestamp">-</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Validation Test Cases (11 Deterministic Fixtures) -->
+                <section class="card editor-section" aria-labelledby="test-cases-heading">
+                    <div class="holder-header holder-header--split">
+                        <div>
+                            <span class="validation-sim-badge">TEST MODE — ISOLATED FIXTURES</span>
+                            <h2 id="test-cases-heading" class="editor-section__title">Validation Test Cases</h2>
+                            <p class="editor-section__desc">
+                                Executes the centralized validation engine against isolated in-memory fixtures. Does not mutate real tickets, credentials, or scan history.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="fixture-controls">
+                        <div class="form-field fixture-controls__select">
+                            <label for="fixture-select" class="form-label">Select validation scenario</label>
+                            <select id="fixture-select" class="form-input"></select>
+                        </div>
+                        <div class="editor-actions">
+                            <button type="button" id="run-test-btn" class="btn btn-primary">Run Test</button>
+                            <button type="button" id="run-all-tests-btn" class="btn btn-secondary">Run All Tests</button>
+                            <button type="button" id="reset-result-btn" class="btn btn-secondary">Reset Result</button>
+                        </div>
+                    </div>
+
+                    <div id="fixture-single-summary" class="fixture-summary" hidden></div>
+                    <div id="fixture-all-results" class="fixture-results-wrap" hidden></div>
+                </section>
+
+                <!-- Scan History -->
+                <section class="card editor-section" aria-labelledby="scan-history-heading">
+                    <div class="holder-header holder-header--split">
+                        <div>
+                            <h2 id="scan-history-heading" class="editor-section__title">Recent Scan History</h2>
+                            <p class="editor-section__desc">Prototype validation attempts only (isolated fixture tests are excluded).</p>
+                        </div>
+                        <div class="scan-counts">
+                            <span class="status-badge status-badge--active">Granted: <strong id="scan-count-granted">0</strong></span>
+                            <span class="status-badge status-badge--used">Rejected: <strong id="scan-count-rejected">0</strong></span>
+                        </div>
+                    </div>
+
+                    <p id="scan-history-empty" class="batch-note" hidden>No real validation scans recorded yet.</p>
+                    <div id="scan-history-table-wrap" class="inventory-table-wrap" hidden>
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Scan ID</th>
+                                    <th>Ticket ID</th>
+                                    <th>Event</th>
+                                    <th>Staff</th>
+                                    <th>Result</th>
+                                    <th>Decision</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scan-history-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 7. Existing event ticket statistics -->
+                <section class="stats-grid" aria-label="Selected event ticket statistics">
+                    <div class="card stat-card">
+                        <span class="stat-card__label">Total Tickets</span>
+                        <strong id="staff-stat-total" class="stat-card__value">0</strong>
+                    </div>
+                    <div class="card stat-card">
+                        <span class="stat-card__label">Claimed</span>
+                        <strong id="staff-stat-claimed" class="stat-card__value">0</strong>
+                    </div>
+                    <div class="card stat-card">
+                        <span class="stat-card__label">Used</span>
+                        <strong id="staff-stat-used" class="stat-card__value">0</strong>
+                    </div>
+                    <div class="card stat-card">
+                        <span class="stat-card__label">Remaining Unvalidated</span>
+                        <strong id="staff-stat-remaining" class="stat-card__value">0</strong>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/staff-scanner.js"></script>
+</body>
+</html>

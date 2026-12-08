@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Events — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/home.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- 1. Compact hero -->
+        <section class="hero hero--compact" aria-labelledby="hero-heading">
+            <div class="container hero-container">
+                <p class="hero-overline">DISCOVER YOUR NEXT EXPERIENCE</p>
+                <h1 id="hero-heading">Find events worth showing up for.</h1>
+                <p class="hero-subtitle">Discover published demo events, claim digital tickets, and walk in with a rotating QR credential.</p>
+                <a href="#upcoming-events" class="btn btn-primary">Explore Events</a>
+            </div>
+        </section>
+
+        <!-- 2. My Tickets section -->
+        <section class="holder-section" aria-labelledby="my-tickets-heading">
+            <div class="container">
+                <div class="holder-header holder-header--split">
+                    <h2 id="my-tickets-heading" class="holder-section__title">My Tickets</h2>
+                    <a href="tickets.html" class="view-all-link">View All Tickets</a>
+                </div>
+                <div id="holder-owned-grid" class="tickets-grid" hidden></div>
+                <div id="holder-owned-empty" class="holder-state" hidden></div>
+            </div>
+        </section>
+
+        <!-- 4. Upcoming Events -->
+        <section id="upcoming-events" class="upcoming-events" aria-labelledby="upcoming-events-heading">
+            <div class="container">
+                <h2 id="upcoming-events-heading">Upcoming Events</h2>
+                <div id="holder-events-grid" class="events-grid" aria-live="polite" hidden></div>
+                <div id="holder-events-empty" class="holder-state" aria-live="polite" hidden></div>
+            </div>
+        </section>
+
+        <!-- 5. Original How It Works section, adapted to ticket claiming -->
+        <section id="how-it-works" class="how-it-works" aria-labelledby="how-it-works-heading">
+            <div class="container">
+                <h2 id="how-it-works-heading">How It Works</h2>
+                <ol class="steps-list">
+                    <li class="step-card">
+                        <h3>1. Explore Events</h3>
+                        <p>Browse published demo events created by organizers in the shared prototype store.</p>
+                    </li>
+                    <li class="step-card">
+                        <h3>2. Claim Your Ticket</h3>
+                        <p>Claim up to five demo tickets per event with no payment or checkout required.</p>
+                    </li>
+                    <li class="step-card">
+                        <h3>3. Present at Entrance</h3>
+                        <p>Open your ticket in My Tickets to display your pass for staff entrance validation.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+                <p class="footer-tagline">Discover events worth remembering.</p>
+                <p class="footer-description">Frontend prototype for ticket issuance, ownership, and QR admission.</p>
+            </div>
+            <div class="footer-groups">
+                <nav class="footer-nav" aria-label="Holder">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="dashboard.html">Explore Events</a></li>
+                        <li><a href="tickets.html">My Tickets</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p><span class="footer-bottom-accent" aria-hidden="true"></span>&copy; 2026 GoodEvent Prototype.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/holder-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Status — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary">
+                <a href="../public/events.html">Explore Events</a>
+                <a href="tickets.html">My Tickets</a>
+                <a href="../../index.html#categories">Categories</a>
+                <div class="mobile-actions">
+                    <a href="../public/login.html" class="login-link">Log in</a>
+                    <a href="../public/register.html" class="btn btn-primary">Sign up</a>
+                </div>
+            </nav>
+            <div class="nav-actions">
+                <a href="../public/login.html" class="login-link">Log in</a>
+                <a href="../public/register.html" class="btn btn-primary">Sign up</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <nav class="holder-breadcrumb" aria-label="Breadcrumb">
+                <a href="../public/events.html" id="payment-back-link" class="holder-breadcrumb__link">&larr; Back to Order Summary</a>
+            </nav>
+
+            <section id="payment-status-content" hidden></section>
+            <section id="payment-status-state" class="holder-state" aria-live="polite" hidden></section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../../index.html" class="brand">
+                    GoodEvent<span>.</span>
+                </a>
+                <p class="footer-tagline">Discover events worth remembering.</p>
+                <p class="footer-description">Find experiences, connect with people, and make every moment count.</p>
+            </div>
+
+            <div class="footer-groups">
+                <nav class="footer-nav" aria-label="Explore">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="../public/events.html">Explore Events</a></li>
+                        <li><a href="../public/search.html">Search</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav" aria-label="Account">
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="../public/login.html">Log in</a></li>
+                        <li><a href="../public/register.html">Sign up</a></li>
+                    </ul>
+                </nav>
+
+                <section class="footer-contact" id="contact" aria-labelledby="footer-contact-heading">
+                    <h2 id="footer-contact-heading">Contact Us</h2>
+                    <p>Contact information coming soon.</p>
+                </section>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p><span class="footer-bottom-accent" aria-hidden="true"></span>&copy; 2026 GoodEvent. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/payment-status.js"></script>
+</body>
+</html>

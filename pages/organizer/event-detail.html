@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Detail — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                <a href="dashboard.html" class="back-link">&larr; Back to My Events</a>
+            </nav>
+
+            <section id="org-event-state" class="holder-state" aria-live="polite" hidden></section>
+
+            <article id="org-event-content" hidden>
+                <div class="detail-hero card">
+                    <img id="org-event-banner" src="" alt="" class="detail-hero__banner">
+                    <div class="detail-hero__body">
+                        <span id="org-event-status" class="status-badge status-badge--active">Published</span>
+                        <h1 id="org-event-title" class="holder-header__title"></h1>
+                        <p id="org-event-date" class="detail-meta"></p>
+                        <p id="org-event-venue" class="detail-meta"></p>
+                        <p id="org-event-desc" class="detail-desc"></p>
+                    </div>
+                </div>
+
+                <section class="stats-grid" aria-label="Ticket statistics">
+                    <div class="card stat-card">
+                        <span class="stat-card__label">Total Capacity</span>
+                        <strong id="stat-capacity" class="stat-card__value">0</strong>
+                    </div>
+                    <div class="card stat-card">
+                        <span class="stat-card__label">Available</span>
+                        <strong id="stat-available" class="stat-card__value">0</strong>
+                    </div>
+                    <div class="card stat-card">
+                        <span class="stat-card__label">Claimed</span>
+                        <strong id="stat-claimed" class="stat-card__value">0</strong>
+                    </div>
+                    <div class="card stat-card">
+                        <span class="stat-card__label">Used</span>
+                        <strong id="stat-used" class="stat-card__value">0</strong>
+                    </div>
+                </section>
+
+                <section class="card inventory-section" aria-labelledby="inventory-heading">
+                    <h2 id="inventory-heading" class="editor-section__title">Ticket Inventory</h2>
+                    <div class="table-scroll">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Ticket ID</th>
+                                    <th scope="col">Current Holder</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/organizer-event-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Verification — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <div class="editor-shell">
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                    <a href="transfers.html" class="back-link">&larr; Back to Transfer Notifications</a>
+                </nav>
+
+                <header class="holder-header">
+                    <h1 class="holder-header__title">Transfer Verification</h1>
+                    <p class="holder-header__subtitle">
+                        Enter the 6-digit verification code provided by the sender to accept this ticket.
+                    </p>
+                </header>
+
+                <section id="transfer-detail-state" class="holder-state" aria-live="polite" hidden></section>
+
+                <div id="transfer-detail-content" hidden>
+                    <section class="card editor-section" aria-labelledby="incoming-summary-heading">
+                        <div class="holder-header holder-header--split">
+                            <h2 id="incoming-summary-heading" class="editor-section__title">Invitation Details</h2>
+                            <span id="incoming-status-badge" class="status-badge status-badge--pending">pending</span>
+                        </div>
+
+                        <dl class="ticket-meta-list">
+                            <div>
+                                <dt>Sender</dt>
+                                <dd id="incoming-sender"></dd>
+                            </div>
+                            <div>
+                                <dt>Event</dt>
+                                <dd id="incoming-event"></dd>
+                            </div>
+                            <div>
+                                <dt>Event Schedule</dt>
+                                <dd id="incoming-event-date"></dd>
+                            </div>
+                            <div>
+                                <dt>Ticket ID</dt>
+                                <dd id="incoming-ticket-id"></dd>
+                            </div>
+                            <div>
+                                <dt>Transfer Expires</dt>
+                                <dd id="incoming-countdown"></dd>
+                            </div>
+                            <div>
+                                <dt>Remaining Attempts</dt>
+                                <dd id="incoming-attempts"></dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <section id="incoming-verify-section" class="card editor-section" aria-labelledby="verify-code-heading" hidden>
+                        <h2 id="verify-code-heading" class="editor-section__title">Enter Verification Code</h2>
+                        <p class="editor-section__desc">
+                            Frontend prototype verification: ask the sender for the 6-digit code shown on their screen. Three incorrect attempts will cancel this transfer.
+                        </p>
+
+                        <form id="verify-transfer-form" novalidate>
+                            <div class="form-field">
+                                <label for="verification-code-input" class="form-label">6-digit verification code</label>
+                                <input
+                                    type="text"
+                                    id="verification-code-input"
+                                    name="code"
+                                    class="form-input"
+                                    inputmode="numeric"
+                                    maxlength="6"
+                                    autocomplete="one-time-code"
+                                    placeholder="e.g. 123456"
+                                    required
+                                >
+                            </div>
+
+                            <p id="verify-error" class="form-error" role="alert" hidden></p>
+                            <p id="verify-success" class="auth-status auth-status--success" role="status" aria-live="polite" hidden></p>
+
+                            <div class="editor-actions">
+                                <button type="submit" id="accept-transfer-btn" class="btn btn-primary">Accept Transfer</button>
+                                <button type="button" id="decline-transfer-btn" class="btn btn-secondary">Decline</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section id="incoming-resolved-section" class="card editor-section" hidden>
+                        <p id="incoming-resolved-message" class="detail-meta"></p>
+                        <div class="editor-actions">
+                            <a id="incoming-resolved-link" href="transfers.html" class="btn btn-secondary">Back to Notifications</a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/transfer-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Detail — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                <a href="tickets.html" class="back-link">&larr; Back to My Tickets</a>
+            </nav>
+
+            <section id="ticket-detail-state" class="holder-state" aria-live="polite" hidden></section>
+
+            <article id="ticket-detail-content" class="detail-hero card" hidden>
+                <img id="ticket-event-banner" src="" alt="" class="detail-hero__banner">
+                <div class="detail-hero__body">
+                    <span id="ticket-status-badge" class="status-badge status-badge--active"></span>
+                    <h1 id="ticket-event-title" class="holder-header__title"></h1>
+                    <p id="ticket-event-date" class="detail-meta"></p>
+                    <p id="ticket-event-venue" class="detail-meta"></p>
+
+                    <dl class="ticket-meta-list">
+                        <div>
+                            <dt>Ticket ID</dt>
+                            <dd id="ticket-id-value"></dd>
+                        </div>
+                        <div>
+                            <dt>Current Holder</dt>
+                            <dd id="ticket-holder-value"></dd>
+                        </div>
+                    </dl>
+
+                    <div class="detail-actions">
+                        <a id="generate-qr-link" href="#" class="btn btn-primary" hidden>Generate Entry QR</a>
+                        <button type="button" id="generate-qr-disabled" class="btn btn-primary" disabled hidden>Generate Entry QR</button>
+                        <a id="transfer-ticket-link" href="#" class="btn btn-secondary" hidden>Transfer Ticket</a>
+                        <button type="button" id="transfer-ticket-disabled" class="btn btn-secondary" disabled hidden>Transfer Ticket</button>
+                    </div>
+                    <p id="ticket-action-note" class="batch-note" hidden></p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/ticket-detail.js"></script>
+</body>
+</html>

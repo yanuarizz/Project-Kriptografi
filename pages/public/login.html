@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/auth.css">
+</head>
+<body>
+    <div class="auth-layout">
+        <aside class="auth-brand" aria-label="GoodEvent brand">
+            <a href="../../index.html" class="auth-brand__wordmark">
+                GoodEvent<span>.</span>
+            </a>
+
+            <div class="auth-brand__content">
+                <p class="auth-brand__eyebrow">FRONTEND PROTOTYPE</p>
+                <p class="auth-brand__headline">Your tickets, ready when you are.</p>
+                <p class="auth-brand__description">
+                    Sign in with a seeded account or use quick demo access to explore event creation, ticket claiming, and entrance validation.
+                </p>
+            </div>
+
+            <p class="auth-brand__footer">
+                GoodEvent — Frontend prototype, not real authentication.
+            </p>
+        </aside>
+
+        <main id="main-content" class="auth-main">
+            <section class="auth-card" aria-labelledby="login-heading">
+                <header class="auth-card__header">
+                    <h1 id="login-heading" class="auth-card__title">Welcome back</h1>
+                    <p class="auth-card__subtitle">Sign in with your demo email and password, or choose a quick demo account below.</p>
+                </header>
+
+                <form id="login-form" class="auth-form" data-auth-form="login" novalidate>
+                    <div class="form-field">
+                        <label for="login-email" class="form-label">Email address</label>
+                        <input
+                            type="email"
+                            id="login-email"
+                            name="email"
+                            class="form-input"
+                            autocomplete="email"
+                            placeholder="org@goodevent.demo"
+                            required
+                            aria-describedby="login-email-error"
+                        >
+                        <p id="login-email-error" class="form-error" hidden></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="login-password" class="form-label">Password</label>
+                        <div class="form-input-wrapper">
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                class="form-input form-input--password"
+                                autocomplete="current-password"
+                                placeholder="Enter your password"
+                                required
+                                aria-describedby="login-password-error"
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-password-toggle="login-password"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+                        </div>
+                        <p id="login-password-error" class="form-error" hidden></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-submit">Log in</button>
+                </form>
+
+                <div class="auth-divider" role="separator">
+                    <span>Or continue with a demo account</span>
+                </div>
+
+                <div class="quick-login-grid" role="group" aria-label="Quick demo accounts">
+                    <button type="button" class="quick-login-btn" data-user-id="usr-org-1">
+                        <span class="quick-login-btn__avatar" aria-hidden="true">OR</span>
+                        <span class="quick-login-btn__name">Organizer</span>
+                    </button>
+                    <button type="button" class="quick-login-btn" data-user-id="usr-holder-1">
+                        <span class="quick-login-btn__avatar" aria-hidden="true">HA</span>
+                        <span class="quick-login-btn__name">Holder A</span>
+                    </button>
+                    <button type="button" class="quick-login-btn" data-user-id="usr-holder-2">
+                        <span class="quick-login-btn__avatar" aria-hidden="true">HB</span>
+                        <span class="quick-login-btn__name">Holder B</span>
+                    </button>
+                    <button type="button" class="quick-login-btn" data-user-id="usr-staff-1">
+                        <span class="quick-login-btn__avatar" aria-hidden="true">ST</span>
+                        <span class="quick-login-btn__name">Staff</span>
+                    </button>
+                </div>
+
+                <div id="auth-status" class="auth-status auth-status--info" role="status" aria-live="polite" hidden></div>
+
+                <footer class="auth-card__footer">
+                    <p class="auth-card__demo-note">
+                        Demo environment notice: All accounts, events, and tickets are stored locally in your browser (password: <code>demo123</code>).
+                    </p>
+                    <button type="button" id="demo-reset-btn" class="btn btn-secondary">Reset Demo Data</button>
+                </footer>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="../../js/pages/auth.js"></script>
+</body>
+</html>

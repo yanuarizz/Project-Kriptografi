@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Notifications — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <div class="editor-shell">
+                <header class="holder-header holder-header--split">
+                    <div>
+                        <h1 class="holder-header__title">Transfer Notifications</h1>
+                        <p class="holder-header__subtitle">Incoming ticket transfer invitations sent to your account.</p>
+                    </div>
+                    <a href="tickets.html" class="btn btn-secondary">My Tickets</a>
+                </header>
+
+                <section id="transfers-state" class="holder-state" aria-live="polite" hidden></section>
+                <section id="transfers-list" class="transfers-list" aria-label="Incoming transfer invitations" hidden></section>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/transfers.js"></script>
+</body>
+</html>

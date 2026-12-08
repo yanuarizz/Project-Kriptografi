@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Events — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <header class="holder-header holder-header--split">
+                <div>
+                    <h1 class="holder-header__title">My Events</h1>
+                    <p id="organizer-subtitle" class="holder-header__subtitle">Manage your published events and ticket inventory.</p>
+                </div>
+                <a href="create-event.html" class="btn btn-primary">Create Event</a>
+            </header>
+
+            <section id="organizer-events-grid" class="events-grid" aria-label="Your events" hidden></section>
+            <section id="organizer-status" class="holder-state" aria-live="polite" hidden></section>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/organizer-dashboard.js"></script>
+</body>
+</html>

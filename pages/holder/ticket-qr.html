@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entry Credential — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page">
+        <div class="container">
+            <div class="editor-shell">
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                    <a id="qr-back-link" href="tickets.html" class="back-link">&larr; Back to Ticket Detail</a>
+                </nav>
+
+                <section id="qr-state" class="holder-state" aria-live="polite" hidden></section>
+
+                <article id="qr-content" class="card editor-section" hidden>
+                    <div class="holder-header holder-header--split">
+                        <div>
+                            <span class="validation-sim-badge">DEMO CREDENTIAL — NOT VALID FOR REAL ENTRY</span>
+                            <h1 id="qr-event-title" class="holder-header__title"></h1>
+                            <p id="qr-event-meta" class="detail-meta"></p>
+                        </div>
+                        <span id="qr-status-badge" class="status-badge status-badge--active">Active</span>
+                    </div>
+
+                    <dl class="ticket-meta-list">
+                        <div>
+                            <dt>Ticket ID</dt>
+                            <dd id="qr-ticket-id"></dd>
+                        </div>
+                        <div>
+                            <dt>Holder Identity</dt>
+                            <dd id="qr-holder-identity"></dd>
+                        </div>
+                        <div>
+                            <dt>Credential ID</dt>
+                            <dd id="qr-credential-id"></dd>
+                        </div>
+                        <div>
+                            <dt>Ownership Version</dt>
+                            <dd id="qr-ownership-version"></dd>
+                        </div>
+                    </dl>
+
+                    <section class="qr-presentation-box" aria-labelledby="qr-presentation-heading">
+                        <div class="qr-presentation-box__header">
+                            <h2 id="qr-presentation-heading" class="editor-section__title">Rotating Entry Credential</h2>
+                            <span id="qr-countdown-text" class="qr-countdown-text">Valid for 30s</span>
+                        </div>
+
+                        <div class="qr-progress-track" aria-hidden="true">
+                            <div id="qr-progress-bar" class="qr-progress-bar"></div>
+                        </div>
+
+                       <div class="demo-qr-wrapper">
+                            <canvas
+                                id="demo-qr-canvas"
+                                width="290"
+                                height="290"
+                                role="img"
+                                aria-label="Simulated rotating QR pattern">
+                            </canvas>
+
+                            <p id="qr-encoder-notice" class="batch-note">
+                                Demo QR — Not Scannable
+                            </p>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="qr-token-output" class="form-label">Demo Credential Token</label>
+                            <textarea id="qr-token-output" class="form-input qr-token-textarea" readonly rows="4"></textarea>
+                        </div>
+
+                        <div class="editor-actions">
+                            <button type="button" id="copy-credential-btn" class="btn btn-primary">Copy Credential</button>
+                            <button type="button" id="rotate-now-btn" class="btn btn-secondary">Rotate Now</button>
+                        </div>
+                        <p id="copy-feedback" class="batch-note" role="status" aria-live="polite" hidden></p>
+                    </section>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/ticket-qr.js"></script>
+</body>
+</html>

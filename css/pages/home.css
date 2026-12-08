@@ -1,0 +1,368 @@
+/* =========================================
+   GOODEVENT - HOMEPAGE (PUB-01)
+   Hero and Event Search styling
+   ========================================= */
+
+.hero {
+    padding-block: var(--space-8);
+    background-color: var(--color-surface);
+}
+
+.hero-container {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-overline {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-3);
+}
+
+.hero h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+}
+
+.hero-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-body);
+    margin-bottom: var(--space-6);
+}
+
+.hero-search {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.hero-search label {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.hero-search input[type="search"] {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    transition: border-color var(--duration-base) ease;
+}
+
+.hero-search input[type="search"]::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.hero-search input[type="search"]:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+    border-color: var(--color-primary);
+}
+
+.hero-search .btn {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .hero {
+        padding-block: var(--space-9);
+    }
+
+    .hero h1 {
+        font-size: var(--font-size-4xl);
+    }
+
+    .hero-search {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: var(--space-2) var(--space-3);
+        align-items: center;
+    }
+
+    .hero-search label {
+        grid-column: 1 / -1;
+    }
+
+    .hero-search .btn {
+        width: auto;
+        white-space: nowrap;
+    }
+}
+
+/* =========================================
+   BROWSE BY CATEGORY
+   ========================================= */
+
+.categories {
+    padding-block: var(--space-7);
+    background-color: var(--color-bg);
+}
+
+.categories h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    color: var(--color-text);
+    margin-bottom: var(--space-5);
+}
+
+.category-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+}
+
+.category-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    min-height: 56px;
+    padding: var(--space-4) var(--space-3);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    line-height: var(--line-height-heading);
+    color: var(--color-text);
+    transition:
+        background-color var(--duration-base) ease,
+        border-color var(--duration-base) ease,
+        color var(--duration-base) ease;
+}
+
+.category-tile:hover {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+.category-tile:active {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary-active);
+    color: var(--color-text);
+}
+
+.category-tile:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+.category-grid li:nth-child(even) .category-tile {
+    background-color: var(--color-surface-blush);
+}
+
+@media (min-width: 768px) {
+    .categories {
+        padding-block: var(--space-8);
+    }
+
+    .categories h2 {
+        font-size: var(--font-size-3xl);
+        margin-bottom: var(--space-6);
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4);
+    }
+}
+
+@media (min-width: 1024px) {
+    .category-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+/* =========================================
+   UPCOMING EVENTS
+   ========================================= */
+
+.upcoming-events {
+    padding-block: var(--space-7);
+    background-color: var(--color-surface);
+}
+
+.upcoming-events h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    color: var(--color-text);
+    margin-bottom: var(--space-5);
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+.events-empty {
+    grid-column: 1 / -1;
+    padding-block: var(--space-6);
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+}
+
+.section-actions {
+    margin-top: var(--space-6);
+    display: flex;
+    justify-content: center;
+}
+
+.view-all-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color var(--duration-base) ease,
+        border-color var(--duration-base) ease,
+        color var(--duration-base) ease;
+}
+
+.view-all-link:hover {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+.view-all-link:active {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary-active);
+    color: var(--color-text);
+}
+
+.view-all-link:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+    .upcoming-events {
+        padding-block: var(--space-8);
+    }
+
+    .upcoming-events h2 {
+        font-size: var(--font-size-3xl);
+        margin-bottom: var(--space-6);
+    }
+
+    .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-5);
+    }
+}
+
+@media (min-width: 1024px) {
+    .events-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* =========================================
+   HOW IT WORKS
+   ========================================= */
+
+.how-it-works {
+    padding-block: var(--space-7);
+    background-color: var(--color-surface-navy);
+    border-top: 1px solid var(--color-border-navy);
+}
+
+.how-it-works h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    color: var(--color-text-on-dark);
+    margin-bottom: var(--space-5);
+}
+
+.steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background-color: var(--color-surface-navy-elevated);
+    border: 1px solid var(--color-border-navy);
+    border-radius: var(--radius-lg);
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-item p {
+    margin: 0;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    line-height: var(--line-height-body);
+    color: var(--color-text-on-dark);
+}
+
+@media (min-width: 768px) {
+    .how-it-works {
+        padding-block: var(--space-8);
+    }
+
+    .how-it-works h2 {
+        font-size: var(--font-size-3xl);
+        margin-bottom: var(--space-6);
+    }
+
+    .steps-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-5);
+    }
+}
+
+

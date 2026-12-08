@@ -1,0 +1,90 @@
+/* =========================================
+   GOODEVENT - DESIGN TOKENS
+   Source of truth: spec.md §9
+
+   Breakpoints (cannot use custom properties in media queries):
+   - Mobile:  320px - 767px  (default)
+   - Tablet:  768px - 1023px (min-width: 768px)
+   - Desktop: 1024px+        (min-width: 1024px)
+   - Wide:    1280px+        (min-width: 1280px)
+   ========================================= */
+
+:root {
+    /* BRAND PALETTE */
+    --color-primary: #FF786B;
+    --color-secondary: #242B45;
+    --color-bg: #FFFFFF;
+    --color-surface: #FFF3E9;
+    --color-surface-blush: #F9DAD4;
+    --color-accent-amber: #E8A94A;
+    --color-text: #242B45;
+    --color-text-secondary: #626777;
+    --color-border: #E8DCD6;
+    --color-success: #16A36A;
+    --color-warning: #D97706;
+    --color-danger: #DC2626;
+
+    /* DERIVED TOKENS (Approved) */
+    --color-primary-hover: #E96559;
+    --color-primary-active: #D9574C;
+    --color-primary-tint: #F9DAD4;
+    --color-text-secondary-strong: #4B5563;
+    --color-border-input: #868C98;
+    --color-success-text: #0F7A4F;
+    --color-success-tint: #E7F6EF;
+    --color-warning-text: #92400E;
+    --color-warning-tint: #FEF3E2;
+    --color-danger-text: #B91C1C;
+    --color-danger-tint: #FDECEC;
+    --color-disabled-text: #9CA3AF;
+    --color-overlay: rgba(36, 43, 69, 0.55);
+    --color-focus-ring: #242B45;
+
+    /* DARK SURFACE TOKENS */
+    --color-surface-navy: #242B45;
+    --color-surface-navy-elevated: #2F3757;
+    --color-border-navy: #3D466B;
+    --color-text-on-dark: #FFFFFF;
+    --color-text-on-dark-muted: #D5D9E6;
+
+    /* TYPOGRAPHY */
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 2.5rem;
+    --line-height-body: 1.6;
+    --line-height-heading: 1.2;
+
+    /* SPACING */
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.5rem;   /* 24px */
+    --space-6: 2rem;     /* 32px */
+    --space-7: 3rem;     /* 48px */
+    --space-8: 4rem;     /* 64px */
+    --space-9: 6rem;     /* 96px */
+
+    /* BORDER RADIUS */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    /* SHADOWS */
+    --shadow-sm: 0 1px 2px rgba(23, 25, 35, 0.06);
+    --shadow-md: 0 8px 24px rgba(23, 25, 35, 0.12);
+
+    /* LAYOUT */
+    --container-max: 1200px;
+
+    /* MOTION */
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+}

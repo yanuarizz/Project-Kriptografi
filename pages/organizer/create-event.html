@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/holder-flow.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="brand">GoodEvent<span>.</span></a>
+            <nav class="nav-menu" id="navMenu" aria-label="Primary"></nav>
+            <div class="nav-actions"></div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="holder-page holder-page--with-sticky">
+        <div class="container">
+            <div class="editor-shell">
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                    <a href="dashboard.html" class="back-link">&larr; Back to My Events</a>
+                </nav>
+
+                <header class="holder-header">
+                    <h1 class="holder-header__title">Create Event</h1>
+                    <p class="holder-header__subtitle">Publish a demo event and issue its available ticket inventory.</p>
+                </header>
+
+                <form id="create-event-form" novalidate>
+                    <!-- Section 1: Event Banner -->
+                    <section class="card editor-section" aria-labelledby="banner-heading">
+                        <h2 id="banner-heading" class="editor-section__title">Event Banner</h2>
+
+                        <div id="banner-upload-zone" class="banner-upload-zone">
+                            <img id="banner-preview" alt="Event banner preview" class="banner-upload-zone__img" hidden>
+                            <div id="banner-placeholder" class="banner-upload-zone__placeholder">
+                                <span class="banner-upload-zone__icon" aria-hidden="true">&#8679;</span>
+                                <h3 class="banner-upload-zone__title">Upload Event Banner</h3>
+                                <p class="banner-upload-zone__hint">PNG, JPG, or WebP (2:1 ratio recommended, max 300 KB)</p>
+                                <button type="button" id="banner-browse-btn" class="btn btn-secondary">Browse Files</button>
+                            </div>
+                            <div id="banner-actions" class="banner-upload-zone__actions" hidden>
+                                <button type="button" id="banner-replace-btn" class="btn btn-secondary">Replace Image</button>
+                                <button type="button" id="banner-remove-btn" class="btn btn-secondary">Remove Image</button>
+                            </div>
+                            <input type="file" id="event-banner-file" accept="image/*" class="sr-only">
+                        </div>
+                        <p id="banner-error" class="form-error" hidden></p>
+
+                        <div class="form-field">
+                            <label for="event-banner-preset" class="form-label">Or select a demo banner</label>
+                            <select id="event-banner-preset" class="form-input">
+                                <option value="">None (use uploaded image)</option>
+                                <option value="./assets/images/a7x.jpg">Acoustic Stage (Demo)</option>
+                                <option value="./assets/images/bruno-mars.jpg">Main Hall Concert (Demo)</option>
+                                <option value="./assets/images/kanye.jpg">Gallery Showcase (Demo)</option>
+                                <option value="./assets/images/lokal.jpg">Community Market (Demo)</option>
+                                <option value="./assets/images/mcr.webp">Evening Arena (Demo)</option>
+                                <option value="./assets/images/the-weeken.jpg">Night Festival (Demo)</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <!-- Section 2: Event Information -->
+                    <section class="card editor-section" aria-labelledby="info-heading">
+                        <h2 id="info-heading" class="editor-section__title">Event Information</h2>
+                        <p class="editor-section__desc">Provide a clear title and description for attendees.</p>
+                        <div class="form-field">
+                            <label for="event-title" class="form-label">Event title</label>
+                            <input
+                                type="text"
+                                id="event-title"
+                                name="title"
+                                class="form-input form-input--title"
+                                placeholder="Give your event a clear title"
+                                required
+                            >
+                        </div>
+                        <div class="form-field">
+                            <label for="event-description" class="form-label">Event description</label>
+                            <textarea
+                                id="event-description"
+                                name="description"
+                                class="form-input"
+                                rows="4"
+                                placeholder="Describe what attendees can expect..."
+                                required
+                            ></textarea>
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Date, Time and Location -->
+                    <section class="card editor-section" aria-labelledby="schedule-heading">
+                        <h2 id="schedule-heading" class="editor-section__title">Date, Time and Location</h2>
+                        <p class="editor-section__desc">Set when and where your event takes place.</p>
+                        <div class="editor-grid">
+                            <div class="form-field">
+                                <label for="event-date" class="form-label">Event Date</label>
+                                <input type="date" id="event-date" name="date" class="form-input" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="event-time" class="form-label">Event Time</label>
+                                <input type="time" id="event-time" name="time" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="event-location" class="form-label">Event Location</label>
+                            <input
+                                type="text"
+                                id="event-location"
+                                name="location"
+                                class="form-input"
+                                placeholder="e.g. Main Hall, Jakarta"
+                                required
+                            >
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Ticket Capacity -->
+                    <section class="card editor-section" aria-labelledby="capacity-heading">
+                        <h2 id="capacity-heading" class="editor-section__title">Ticket Capacity</h2>
+                        <p class="editor-section__desc">Configure how many demo tickets to issue for this event.</p>
+                        <div class="form-field">
+                            <label for="event-capacity" class="form-label">Total ticket quantity</label>
+                            <input
+                                type="number"
+                                id="event-capacity"
+                                name="capacity"
+                                class="form-input"
+                                min="1"
+                                step="1"
+                                placeholder="e.g. 50"
+                                required
+                            >
+                            <p class="batch-note">
+                                Publishing creates this exact number of unique available demo tickets in the shared store.
+                            </p>
+                        </div>
+                    </section>
+
+                    <div id="create-event-status" class="form-error" role="alert" hidden></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Section 5: Sticky Bottom Action Bar -->
+        <div>
+            <div class="container sticky-action-bar__inner">
+                <a href="dashboard.html" class="btn btn-secondary">Cancel</a>
+                <button type="submit" form="create-event-form" id="publish-btn" class="btn btn-primary">Publish Event</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/create-event.js"></script>
+</body>
+</html>

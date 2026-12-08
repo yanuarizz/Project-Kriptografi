@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Detail — GoodEvent</title>
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages/event-detail.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="brand">
+                GoodEvent<span>.</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Primary">
+                <a href="events.html">Explore Events</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="#contact">Contact Us</a>
+
+                <div class="mobile-actions">
+                    <a href="login.html" class="login-link">Log in</a>
+                    <a href="register.html" class="btn btn-primary">Sign up</a>
+                </div>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-link">Log in</a>
+                <a href="register.html" class="btn btn-primary">Sign up</a>
+            </div>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navMenu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="event-detail-page">
+        <div class="container">
+            <nav class="event-breadcrumb" aria-label="Breadcrumb">
+                <a href="events.html" class="event-breadcrumb__link">&larr; Back to Explore Events</a>
+            </nav>
+
+            <article id="event-detail-content" class="event-detail" hidden>
+                <!-- Populated dynamically by js/pages/event-detail.js -->
+            </article>
+
+            <section id="event-detail-state" class="event-state" aria-live="polite" hidden>
+                <h1 id="event-state-title" class="event-state__title"></h1>
+                <p id="event-state-message" class="event-state__message"></p>
+                <a href="events.html" class="btn btn-primary">Browse All Events</a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../../index.html" class="brand">
+                    GoodEvent<span>.</span>
+                </a>
+                <p class="footer-tagline">Discover events worth remembering.</p>
+                <p class="footer-description">Find experiences, connect with people, and make every moment count.</p>
+            </div>
+
+            <div class="footer-groups">
+                <nav class="footer-nav" aria-label="Explore">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="events.html">Explore Events</a></li>
+                        <li><a href="search.html">Search</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav" aria-label="Account">
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="login.html">Log in</a></li>
+                        <li><a href="register.html">Sign up</a></li>
+                    </ul>
+                </nav>
+
+                <section class="footer-contact" id="contact" aria-labelledby="footer-contact-heading">
+                    <h2 id="footer-contact-heading">Contact Us</h2>
+                    <p>Contact information coming soon.</p>
+                </section>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p><span class="footer-bottom-accent" aria-hidden="true"></span>&copy; 2026 GoodEvent. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module" src="../../js/pages/event-detail.js"></script>
+</body>
+</html>
