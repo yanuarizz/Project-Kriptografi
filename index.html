@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages/home.css">
+    <title>GoodEvent</title>
+    <script type="module" src="./js/pages/entry.js"></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="./index.html" class="brand">
+                GoodEvent<span>.</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Primary">
+                <a href="pages/public/events.html">Explore Events</a>
+                <a href="#categories">Categories</a>
+                <a href="#contact">Contact Us</a>
+
+                <div class="mobile-actions">
+                    <a href="pages/public/login.html" class="btn btn-primary">Log in</a>
+                </div>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="pages/public/login.html" class="btn btn-primary">Log in</a>
+            </div>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navMenu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="container hero-container">
+                <p class="hero-overline">DISCOVER YOUR NEXT EXPERIENCE</p>
+                <h1 id="hero-heading">Find events worth showing up for.</h1>
+                <p class="hero-subtitle">Discover events, buy digital tickets, and walk in with a QR code.</p>
+
+                <form class="hero-search" action="pages/public/events.html" method="GET" role="search">
+                    <label for="hero-search-input">Search events</label>
+                    <input
+                        type="search"
+                        id="hero-search-input"
+                        name="q"
+                        placeholder="Search events by name, category, or location..."
+                    >
+                    <button type="submit" class="btn btn-primary">Search Events</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="categories" class="categories" aria-labelledby="categories-heading">
+            <div class="container">
+                <h2 id="categories-heading">Browse by Category</h2>
+                <ul class="category-grid">
+                    <li><a href="pages/public/events.html?category=music" class="category-tile">Music</a></li>
+                    <li><a href="pages/public/events.html?category=arts-and-culture" class="category-tile">Arts and Culture</a></li>
+                    <li><a href="pages/public/events.html?category=business" class="category-tile">Business</a></li>
+                    <li><a href="pages/public/events.html?category=food-and-drink" class="category-tile">Food and Drink</a></li>
+                    <li><a href="pages/public/events.html?category=sports" class="category-tile">Sports</a></li>
+                    <li><a href="pages/public/events.html?category=community" class="category-tile">Community</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="upcoming-events" class="upcoming-events" aria-labelledby="upcoming-events-heading">
+            <div class="container">
+                <h2 id="upcoming-events-heading">Upcoming Events</h2>
+                <div id="upcoming-events-grid" class="events-grid" aria-live="polite">
+                    <!-- Populated dynamically by js/pages/home.js -->
+                </div>
+                <div class="section-actions">
+                    <a href="pages/public/events.html" class="view-all-link">View All Events</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works" aria-labelledby="how-it-works-heading">
+            <div class="container">
+                <h2 id="how-it-works-heading">How It Works</h2>
+                <ol class="steps-list">
+                    <li class="step-item">
+                        <span class="step-number" aria-hidden="true">1</span>
+                        <p>Discover an event.</p>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number" aria-hidden="true">2</span>
+                        <p>Buy your ticket.</p>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number" aria-hidden="true">3</span>
+                        <p>Show your QR code at the entrance.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="./index.html" class="brand">
+                    GoodEvent<span>.</span>
+                </a>
+                <p class="footer-tagline">Discover events worth remembering.</p>
+                <p class="footer-description">Find experiences, connect with people, and make every moment count.</p>
+            </div>
+
+            <div class="footer-groups">
+                <nav class="footer-nav" aria-label="Explore">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="pages/public/events.html">Explore Events</a></li>
+                        <li><a href="pages/public/search.html">Search</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav" aria-label="Account">
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="pages/public/login.html">Log in</a></li>
+                        <li><a href="pages/public/register.html">Sign up</a></li>
+                    </ul>
+                </nav>
+
+                <section class="footer-contact" id="contact" aria-labelledby="footer-contact-heading">
+                    <h2 id="footer-contact-heading">Contact Us</h2>
+                    <p>Contact information coming soon.</p>
+                </section>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p><span class="footer-bottom-accent" aria-hidden="true"></span>&copy; 2026 GoodEvent. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+    <script type="module" src="./js/pages/home.js"></script>
+</body>
+
+</html>
